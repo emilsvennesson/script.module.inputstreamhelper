@@ -382,6 +382,19 @@ class Helper:
         remove_tree(temp_path())
         return True
 
+    def _supports_fairplay(self):
+        """Return if Kodi itself plays FairPlay Streaming, which it only does for HLS on Apple platforms."""
+        if self.protocol != 'hls':
+            log(3, 'FairPlay is unsupported with {protocol}', protocol=self.protocol)
+            return False
+
+        from xbmc import getCondVisibility
+        if getCondVisibility('System.HasFairPlay'):
+            return True
+
+        log(3, 'FairPlay is unsupported on this Kodi install.')
+        return False
+
     def _supports_hls(self):
         """Return if HLS support is available in inputstream.adaptive."""
         if parse_version(self._inputstream_version()) >= parse_version(config.HLS_MINIMUM_IA_VERSION):
@@ -428,6 +441,9 @@ class Helper:
         if get_setting_bool('disabled', False):  # blindly return True if helper has been disabled
             log(3, 'InputStreamHelper is disabled in its settings.xml.')
             return True
+        if self.drm == 'fairplay':
+            # Kodi plays FairPlay without an InputStream add-on, and add-ons call this to choose a DRM scheme, so no dialogs
+            return self._supports_fairplay()
         if not self._has_inputstream():
             # Try to install InputStream add-on
             if not self._install_inputstream():

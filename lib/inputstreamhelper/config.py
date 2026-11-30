@@ -12,7 +12,10 @@ INPUTSTREAM_PROTOCOLS = {
 
 DRM_SCHEMES = {
     'widevine': 'widevine',
-    'com.widevine.alpha': 'widevine'
+    'com.widevine.alpha': 'widevine',
+    'fairplay': 'fairplay',
+    'com.apple.fps': 'fairplay',
+    'com.apple.fairplay': 'fairplay'
 }
 
 WIDEVINE_CDM_FILENAME = {

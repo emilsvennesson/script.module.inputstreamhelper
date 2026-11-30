@@ -82,6 +82,13 @@ It is recommended to not add your InputStream add-on as a dependency in addon.xm
 ## Accepted drm arguments: ##
  * widevine
  * com.widevine.alpha
+ * fairplay
+ * com.apple.fps
+ * com.apple.fairplay
+
+FairPlay Streaming is played by Kodi itself on Apple platforms, for HLS only. With a FairPlay drm argument
+`check_inputstream()` returns whether this Kodi can do that and never shows a dialog, so an add-on can use it
+to choose between a FairPlay and a Widevine stream.
 
 ## Support ##
 Please report any issues or bug reports on the [GitHub Issues](https://github.com/emilsvennesson/script.module.inputstreamhelper/issues) page.
